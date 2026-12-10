@@ -11,8 +11,8 @@
 // CONFIGURACION WIFI
 // =========================================================
 
-const char* WIFI_SSID = "Arduino_NANOESP32_SN1";
-const char* WIFI_PASSWORD = "Arduino_NANOESP32_SN1";
+const char* WIFI_SSID = "Arduino_NANOESP32_SN0";
+const char* WIFI_PASSWORD = "Arduino_NANOESP32_SN0";
 
 const uint16_t TCP_PORT = 5000;
 
