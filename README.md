@@ -10,7 +10,6 @@ Sus aplicaciones potenciales abarcan cualquier caso de investigación que requie
 
 ## 1. Guía de Configuración Completa
 
-
 Toda la documentación detallada para la instalación, montaje y uso del prototipo se encuentra en la **Wiki** del repositorio.
 
 **[Comienza aquí](https://github.com/PauSN-25/SmartNose/wiki)**
@@ -19,7 +18,7 @@ La Wiki contiene todos los pasos necesarios para la puesta en marcha del softwar
 
 - **Instalación del software:** Guía para instalar el **Arduino IDE** (con soporte para ESP32 y las librerías necesarias) y **Python** (incluyendo las dependencias mediante `pip`).  
 - **Montaje del hardware:** Lista de materiales, diagrama de conexión y tabla de pines.  
-- **Flujo de comunicación:** Explicación detallada de cómo interactúan el firmware del **ESP32** (`SN_HP.ino`) y el script de **Python** (`SN_Python_Adq_HP.py`).
+- **Flujo de comunicación:** Explicación detallada de cómo interactúan de forma inalámbrica mediante **Wi-Fi (sockets TCP)** el firmware del **ESP32** (`SN0_Wifi.ino` / `SN0_Wifi.ino`) y el script de **Python** (`SN0-WIFI-DERIVA.py`).
 
 ---
 
@@ -31,7 +30,7 @@ Para este propósito, se incluye el código `ACOND.ino` en la carpeta **ACOND**:
 
 | Código       | Descripción                                                                 | Requisitos |
 |---------------|------------------------------------------------------------------------------|-------------|
-| `ACOND.ino`  | Código para la operación continua de los sensores, esencial para el acondicionamiento inicial (mínimo 24 horas). | Instalación completa del Arduino IDE, librerías necesarias y montaje del circuito (ver sección 1. de la Wiki). |
+| `ACOND.ino`  | Código para la operación continua de los sensores, esencial para el acondicionamiento inicial (mínimo 24 horas). | Instalación completa del Arduino IDE, librerías necesarias y montaje del circuito (ver sección 1 de la Wiki). |
 
 ### Instrucciones de uso
 1. Asegúrate de que el hardware y el entorno Arduino estén configurados (según la Wiki).  
@@ -45,40 +44,46 @@ Para este propósito, se incluye el código `ACOND.ino` en la carpeta **ACOND**:
 
 ## 3. Guía para la Ejecución de Ensayos
 
-Esta sección proporciona recomendaciones para la **preparación y manejo físico de las muestras** durante la experimentación con el prototipo SmartNose.  
-Las siguientes pautas se basan en la experimentación previa y pueden actualizarse conforme avance el proyecto.
+Esta sección proporciona el protocolo operativo y las recomendaciones para la **preparación y manejo físico de la cámara y las muestras** durante la experimentación con la última versión del prototipo (`SmartNose.codes.3`).
 
-Se recomienda leer el apartado **4.1: Flujo de Comunicación** en la Wiki para conocer los procedimientos y la información intercambiada por el código.
-
----
-
-### 3.1 Preparación de Muestras y Cámara
-
-- **Recipientes:** Para aceites, se recomienda usar platos Petri de **50 mm de diámetro**, preferiblemente de cristal (o plástico).  
-- **Limpieza:** Los platos Petri utilizados con aceite deben limpiarse rigurosamente:  
-  primero con papel, luego con jabón y agua, secar de nuevo con papel y dejarlos al aire para eliminar posibles restos volátiles.
-- **Plástico:** Evita reutilizar platos Petri de plástico muchas veces, ya que pueden retener compuestos y alterar futuras mediciones.  
-- **Dosificación y volumen:** Usa una **jeringa graduada en mililitros (ml)** para controlar el volumen de la muestra. Límpiala adecuadamente si se va a reutilizar.  
-- **Aumento de superficie:** Se recomienda usar **dos platos Petri de 50 mm** con **5 ml en cada uno** (10 ml total) para aumentar la superficie de emisión de gases.  
-- **Aceitunas:** Si se ensayan aceitunas enteras, pueden colocarse directamente en la bandeja de muestras o en platos Petri.  
-- **Remoción:** Remueve ligeramente las muestras de aceite justo antes de iniciar la medición para facilitar la emisión inicial de gases.
+Se recomienda leer el apartado **4.1: Flujo de comunicación y ensayo** en la Wiki para conocer los detalles de la conexión Wi-Fi y la información intercambiada por el código.
 
 ---
 
-### 3.2 Consejos para la Medición
+### 3.1 Protocolo Diario y Manejo Físico del Prototipo
 
-- **Fase de Ventilación (Fase 0 - Automática):** El script integra una fase inicial de purga obligatoria antes de medir cada muestra, configurando el ventilador al 100% por defecto. **Para el primer ensayo del día, se recomienda configurar una duración de 30 minutos** para que los sensores alcancen su temperatura de trabajo y estabilicen su línea base. Para los ensayos consecutivos, bastará con tiempos más cortos para limpiar residuos de gases. Asegúrate físicamente de que **la cámara y el obturador estén abiertos** cuando la consola te lo indique.
-- **Fase de Medición (Fase 1 - Automática):** Para la toma de datos, el programa apaga automáticamente el ventilador (0%) para evitar que el flujo de aire altere los resultados. Cuando aparezca el aviso por pantalla, introduce la muestra y asegúrate de **cerrar herméticamente la cámara y los obturadores** antes de presionar ENTER.
-- **Tiempo de saturación:** Para la fase de medición, se recomienda configurar una duración de entre **10 y 30 minutos**. Este tiempo permite la acumulación de los gases volátiles emitidos por la muestra en la cámara cerrada, garantizando la reacción completa de los sensores.
+- **Ensayo de Acondicionamiento Diario (Inicio de jornada):**  
+  Al comenzar la jornada de trabajo, antes de analizar ninguna muestra, se debe realizar un **ensayo de acondicionamiento independiente**. Para ello, configura únicamente una **fase de ventilación de 30 minutos** y establece la **fase de medición en 0 minutos** (sin muestra). Esto permite que los calefactores de los sensores alcancen su régimen térmico estable y se limpie por completo la cámara.
+
+- **Fase de Ventilación (Fase 0 - Parada automática por deriva):**  
+  El sistema activa el ventilador al **100 %** para purgar la cámara con aire limpio. Durante toda esta fase deben mantenerse las siguientes condiciones físicas:
+  - **Tapa de la cámara:** Abierta.
+  - **Obturador del ventilador:** Abierto.
+  - **Compuerta de los sensores:** Cerrada.
+  
+  **Tiempos y corte automático:** Actualmente se configura una duración máxima de **20 minutos**. No obstante, el script monitoriza en tiempo real la deriva de la resistencia de gas (Paso 0 a 200 °C) de los tres sensores; **cuando los tres sensores mantienen una deriva absoluta inferior al 2,0 %/min durante 30 segundos consecutivos** (en una ventana de 120 s), el programa detiene automáticamente la ventilación antes de agotar los 20 minutos.
+
+- **Fase de Medición (Fase 1 - Exposición a la muestra):**  
+  Cuando finalice la ventilación, el sistema apaga el ventilador (**0 %**) y solicita preparar la muestra. Antes de iniciar la lectura, sigue este orden exacto:
+  1. **Cierra el obturador del ventilador.**
+  2. **Introduce la muestra** en la cámara.
+  3. **Cierra la tapa** de la cámara.
+  4. **Abre la compuerta de los sensores** exactamente **al mismo tiempo que pulsas `ENTER`** en la consola para arrancar la medición.
+  
+  **Duración recomendada:** Se establece un tiempo **mínimo de 5 minutos**, aunque dependiendo del tipo de muestra y del caso de estudio puede ser conveniente aumentar este tiempo para garantizar una correcta acumulación y estabilización de los compuestos volátiles.
+
 ---
 
 ## Estructura del Repositorio
 
 | Carpeta / Archivo        | Descripción |
 |--------------------------|-------------|
-| `ACOND/`                 | Contiene el código de acondicionamiento de sensores (`ACOND.ino`). |
+| `ACOND/`                 | Contiene el código de acondicionamiento inicial de sensores nuevos (`ACOND.ino`). |
 | `SmartNose.codes.1/`     | Incluye el firmware principal (`SN.ino`) y el script de Python (`SmartNose.py`) correspondientes a la versión 1 del proyecto. |
-| `SmartNose.codes.2/`     | Versión actualizada con configuración de **perfiles térmicos**. Incluye el firmware (`SN_HP.ino`) y dos scripts de Python: <br><br> 🔹 `SN_Python_Adq_HP.py`: Script para la adquisición de datos y configuración de los ensayos con fases automáticas de ventilación y medición. <br> 🔹 `SN_Python_Analisis_HP.py`: Script de procesamiento y análisis masivo de datos. Lee múltiples archivos CSV, realiza control de calidad (filtrando señales anómalas por correlación), normaliza y promedia repeticiones para generar curvas maestras. Extrae un vector de 120 parámetros característicos por muestra (4 parámetros x 30 variables) para realizar análisis de Componentes Principales (PCA), cálculo de distancias euclídeas y evaluación de la importancia/carga de cada variable. |
+| `SmartNose.codes.2/`     | Versión con configuración de **perfiles térmicos** por cable serie. Incluye el firmware (`SN_HP.ino`) y dos scripts de Python: <br><br> 🔹 `SN_Python_Adq_HP.py`: Script para la adquisición de datos y configuración de los ensayos con fases de ventilación y medición. <br> 🔹 `SN_Python_Analisis_HP.py`: Script de procesamiento y análisis masivo de datos. Lee múltiples archivos CSV, realiza control de calidad (filtrando señales anómalas por correlación), normaliza y promedia repeticiones para generar curvas maestras. Extrae un vector de 120 parámetros característicos por muestra (4 parámetros × 30 variables) para realizar análisis de Componentes Principales (PCA), cálculo de distancias euclídeas y evaluación de la importancia/carga de cada variable. |
+| `SmartNose.codes.3/`     | Versión actual con **comunicación inalámbrica Wi-Fi (sockets TCP)**, **perfiles térmicos** y **corte automático de ventilación por control de deriva**: |
+| ├── `SN0-WIFI-DERIVA.py` | Script de Python que se conecta vía TCP al punto de acceso Wi-Fi del ESP32, gestiona las fases del ensayo, muestra el progreso gráfico en tiempo real, calcula la deriva porcentual (`%/min`) de los sensores para detener automáticamente la purga al estabilizarse y guarda los datos y metadatos en formato CSV. |
+| ├── `SN0_Wifi/`          | Carpeta que aloja el firmware de la placa ESP32-S3 (`SN0_Wifi.ino`), encargado de crear la red Wi-Fi (*Access Point*), gestionar el servidor TCP, controlar el ventilador por PWM y ejecutar los ciclos de calentamiento de los tres sensores BME688. |
 | `SN.Docs/`               | Carpeta que contiene la documentación técnica y académica del proyecto: |
 | ├── `TFG_MEMORIA.pdf`    | Memoria completa del TFG que incluye el desarrollo de hardware y software, resultados experimentales, análisis económico y planos del diseño mecánico. |
 | ├── `TFG-DEFENSA.pdf`    | Presentación de la defensa del TFG (sirve como un resumen visual del proyecto). |
@@ -87,11 +92,15 @@ Se recomienda leer el apartado **4.1: Flujo de Comunicación** en la Wiki para c
 | ├── `ACEITES.PERÚ.xlsx`  | Archivo Excel con los datos brutos (*raw data*) y el análisis de separabilidad de muestras con aceites de Perú. |
 | ├── `Informe_Analisis_CE8/` | Carpeta con el informe en Excel del Caso de Estudio 8 (desarrollado en la memoria) e imágenes de los gráficos generados en dicho análisis. |
 | `LICENSE`                | Contrato de licencia para el uso del código (Licencia MIT). |
-| `README.md`              | Documento de introducción y guía principal del repositorio. |## Autor y Contacto
+| `README.md`              | Documento de introducción y guía principal del repositorio. |
+
+---
+
+## Autor y Contacto
 
 **Desarrollado por:** Paula Molina Gómez  
-**Versión actual:** v1.0.1  
-**Fecha de actualización:** 2025-11-05  
+**Versión actual:** v1.1.0  
+**Fecha de actualización:** 2026-12-10  
 
 **Contacto para soporte o dudas:**  
 **paula.molinagomez01@gmail.com**
