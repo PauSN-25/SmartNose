@@ -20,7 +20,7 @@ PUERTO_TCP = 5000
 TIMEOUT = 0.5
 TIEMPO_RECONEXION = 5
 
-NOMBRE_DISPOSITIVO = "SN-1"
+NOMBRE_DISPOSITIVO = "SN-0"
 FREQ_BEEP = 2000
 POS_X = 1000
 POS_Y = 20
@@ -400,7 +400,7 @@ def procesar_trama_data(linea, fase, tiempo_acumulado_base, tiempo_total_fase_se
 
 def ejecutar_ensayo(conexion):
     print("\n" + "=" * 40)
-    print("   NUEVO ENSAYO SmartNose - 1")
+    print("   NUEVO ENSAYO SmartNose - 0")
     print("=" * 40)
 
     nombre_carpeta = input("1. Nombre de la Carpeta: ").strip() or "Datos_Generales"
@@ -455,7 +455,7 @@ def ejecutar_ensayo(conexion):
     ]
     
     header_metadata = [
-        "# --- METADATA ENSAYO SN-1---",
+        "# --- METADATA ENSAYO SN-0---",
         f"# Carpeta: {nombre_carpeta}",
         f"# Nombre Ensayo: {nombre_ensayo}",
         f"# Fecha y Hora de creacion archivo: {ahora.strftime('%Y-%m-%d %H:%M:%S')}",
